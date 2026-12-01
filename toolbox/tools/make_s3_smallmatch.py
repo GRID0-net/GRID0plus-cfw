@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Regenerate the Splatoon 3 undersized-match patch from independently checked RVAs.
 
-    make_s3_smallmatch.py [--version 11.3.0|12.0.0] [operator-main.flat]
+    make_s3_smallmatch.py [--version 11.3.0|12.0.0|12.0.1] [operator-main.flat]
 
 Optionally pass the operator's main.flat to verify the original instructions.
 The game dump is never copied into the repository. Atmosphere offsets include
@@ -136,14 +136,44 @@ RECORDS_12 += wait_records("s3_peer_group_wait_records-12.0.0.json")
 RECORDS_12 += [(GATE12, instruction(branch(GATE12, LT12, condition=11)), instruction(branch(GATE12, A12)))]
 RECORDS_12 += [(rva, "00" * 12, "".join(instruction(w) for w in words)) for rva, words in REMATCH_BLOCKS_12.items()]
 
+# 12.0.1 (build 90550D91...). Each original instruction was found again by its
+# surrounding 11.3.0 code and has the same 12.0.0 encoding, so every patch word
+# and branch displacement carries over; only the addresses move. The Tricolor
+# lobby wait keeps 12.0.0's inverted b.ne. Rematch destinations: lt +0x38a88fc,
+# fall-through +0x38a87b8, lobby wait +0x38a8c98 (fcvtzs w22, s8). A, B and D
+# are the 11.3.0 padding spans found again; C is the nearest unused span that
+# passes the readiness generator's checks.
+A121, B121, C121, D121 = 0x3899A34, 0x3899DB4, 0x38A3174, 0x38AA3E4
+WAIT121, LT121, NEXT121, GATE121 = 0x38A8C98, 0x38A88FC, 0x38A87B8, 0x38A87B4
+REMATCH_BLOCKS_121 = {
+    A121: [0xf9400308, 0x3940a510, branch(A121+8, B121)],
+    B121: [branch(B121, WAIT121, register=16), 0x39410110, branch(B121+8, D121)],
+    D121: [branch(D121, C121+4, register=16, zero=True), 0x39412508, branch(D121+8, C121)],
+    C121: [branch(C121, WAIT121, register=8), branch(C121+4, LT121, condition=11), branch(C121+8, NEXT121)],
+}
+RECORDS_121 = [
+    (0x38AD608, "1f00186b", "1f00006b"),  # WaitFullmember
+    (0x32C379C, "9f02006b", "1f00006b"),  # MatchSyncDisconnect1
+    (0x389F620, "bf02086b", "1f01086b"),  # ShareMemberNumInvalid3
+    (0x38A88B0, "1f00086b", "1f080071"),  # lobby minimum
+    (0x38A89C8, "1f00086b", "1f080071"),  # lobby minimum
+    (0x38B4360, "c1070054", "cc070054"),  # tricolor lobby wait: b.ne -> b.gt
+    (0x38B87D4, "80010054", "8d010054"),  # tricolor delegation: b.eq -> b.le
+]
+RECORDS_121 += wait_records("s3_peer_group_wait_records-12.0.1.json")
+RECORDS_121 += [(GATE121, instruction(branch(GATE121, LT121, condition=11)), instruction(branch(GATE121, A121)))]
+RECORDS_121 += [(rva, "00" * 12, "".join(instruction(w) for w in words)) for rva, words in REMATCH_BLOCKS_121.items()]
+
 BUILDS = {
     "11.3.0": (BUILD_ID, RECORDS),
     "12.0.0": ("6CBB16698653E1AF3C3A7602164819BB3750866B", RECORDS_12),
+    "12.0.1": ("90550D9101B015325E1A1C2D4195ADB462422D52", RECORDS_121),
 }
 # Emulator tests read these per build.
 REMATCH = {
     "11.3.0": {"gate": 0x389F654, "wait": WAIT, "lt": 0x389F798, "next": 0x389F658, "manager_slot": 0x605C278},
     "12.0.0": {"gate": GATE12, "wait": WAIT12, "lt": LT12, "next": NEXT12, "manager_slot": 0x606B278},
+    "12.0.1": {"gate": GATE121, "wait": WAIT121, "lt": LT121, "next": NEXT121, "manager_slot": 0x606B278},
 }
 
 

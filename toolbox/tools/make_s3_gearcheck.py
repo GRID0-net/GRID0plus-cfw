@@ -43,6 +43,13 @@ BUILDS = {
     (0x38A3CB8, "c0120036", "96000014"),
     (0x32BA294, "000b0036", "58000014"),
     ]),
+    # 12.0.1: the same three branches after the validator calls (validator now
+    # at +0x3579bb0); each keeps its 12.0.0 displacement.
+    "12.0.1": ("90550D9101B015325E1A1C2D4195ADB462422D52", [
+    (0x38A3BD0, "60020037", "1f2003d5"),
+    (0x38A3C18, "c0120036", "96000014"),
+    (0x32BA2D4, "000b0036", "58000014"),
+    ]),
 }
 
 

@@ -148,6 +148,22 @@ BUILDS = {
         "caves": [58883204, 58952964, 58957156, 58958564, 58961092, 58961476, 58964964, 58965348, 58969668, 58979844, 58980660, 58994196, 58995540, 58999684, 59011908, 59014004, 59025588, 59032212, 59032852, 59048084, 59104564, 59123012, 59125012, 59125572, 59169972, 59156260, 59157700, 59171396, 59258788, 59271252, 59279348, 59281124, 59282340, 59292708, 59295380, 59497604, 59560116, 59569060, 59584548, 59602596, 59671924, 59672564, 59696260, 59700612, 59709524, 59768164, 59823700, 59843828],
         "natives": {"lock_mutex": 0x4E98CC0, "unlock_mutex": 0x4E98CD0, "weak_lock": 0x4E98F20, "get_group": 0x402BEC, "release_weak": 0x4E980F0, "root_page": 0x61F3000},
     },
+    # 12.0.1: the hook and its continuations keep their 11.3.0 shape at
+    # +0x38ad60c. PLT stubs, resolved through their GOT slots' JUMP_SLOT
+    # symbols: LockMutex 0x4e98fa0, UnlockMutex 0x4e98fb0,
+    # __shared_weak_count::lock 0x4e99200, ::__release_weak 0x4e983d0.
+    # get_group stays at 0x402bec and the root pointer at 0x61f3b48 (21 of 21
+    # matched 11.3.0 users). 37 caves are the 11.3.0 spans found again by their
+    # surrounding code; the other 11 are the nearest unused spans that pass the
+    # same checks (zero, after a terminal instruction, before an aligned entry,
+    # no branch, ADR/ADRP, RELA addend or RELR pointer into them).
+    "12.0.1": {
+        "records": "s3_peer_group_wait_records-12.0.1.json",
+        "hook": 0x38AD60C, "wait_more": 0x38AD650, "wait_enough": 0x38AD610,
+        "root_offset": 0xB48,
+        "caves": [58883044, 58952804, 58956996, 58958404, 58960932, 58961316, 58964804, 58965188, 58969508, 58979684, 58980500, 58994036, 58995380, 58999524, 59011748, 59013844, 59025428, 59032052, 59032692, 59047924, 59104404, 59122852, 59124852, 59125412, 59169812, 59156100, 59157540, 59171236, 59258628, 59271092, 59279188, 59280964, 59282180, 59292548, 59295220, 59505492, 59561380, 59570324, 59585812, 59651812, 59673188, 59673828, 59697524, 59701876, 59710788, 59769428, 59824964, 59845092],
+        "natives": {"lock_mutex": 0x4E98FA0, "unlock_mutex": 0x4E98FB0, "weak_lock": 0x4E99200, "get_group": 0x402BEC, "release_weak": 0x4E983D0, "root_page": 0x61F3000},
+    },
 }
 CONDITIONS = {c: i for i, c in enumerate("eq ne hs lo mi pl vs vc hi ls ge lt gt le al".split())}
 
