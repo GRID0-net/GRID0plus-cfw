@@ -27,6 +27,10 @@ BUILDS = {
     "12.0.0": ("6CBB16698653E1AF3C3A7602164819BB3750866B", [
     (0x3B169F4, "ab010054", "0d000014"),
     ]),
+    # 12.0.1: the same b.lt, 0x2e0 further on (matched by its surrounding code).
+    "12.0.1": ("90550D9101B015325E1A1C2D4195ADB462422D52", [
+    (0x3B16CD4, "ab010054", "0d000014"),
+    ]),
 }
 
 

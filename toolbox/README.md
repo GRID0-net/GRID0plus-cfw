@@ -179,6 +179,20 @@ it cannot.
   take the same version: `tools/test_s3_peer_group_gate.py 12.0.0` and
   `tools/test_s3_rematch.py main.flat 12.0.0`. Another game update needs a new
   patch.
+  Game update 12.0.1 (build `90550D91…`) carries it too, together with
+  `s3moveless_bypass`, `s3gearcheck_bypass`, `s3loadout_keep` and the four TLS
+  patches. Every original instruction was found again in the 12.0.1 executable
+  by the 11.3.0 code around it, with PC-relative fields masked, and has the
+  same encoding as in 12.0.0, so the patch words carry over and only the
+  addresses move; the one exception is `s3loadout_keep`'s reason-7 kick, whose
+  `tbz` (and so its replacement `b`) reaches 4 bytes further. The readiness
+  gate's imports were resolved through their GOT slots' `JUMP_SLOT` symbols,
+  `get_group` and the root pointer (`0x71061F3B48`) are where 12.0.0 had them,
+  and 11 of its 48 padding spans, plus rematch span C, are new spans that pass
+  the same unreferenced-padding checks. The TLS sites keep their 12.0.0
+  addresses. Pass `--version 12.0.1` to every generator and test; both
+  emulator tests pass for 12.0.1 (284 readiness and 16 rematch cases).
+  Hardware test pending.
 - **`s3moveless_bypass`**, one patch, for the same Splatoon 3 build. The game
   ends a battle for a player whose sticks, buttons and speed stay unchanged
   for a while (`PlayerMoveless`); it kicked emulator players who were moving,
@@ -206,7 +220,8 @@ it cannot.
   what they picked. Every console checks every player's loadout itself, so
   everyone in the match needs it. Confirmed on hardware 2026-11-23 with a
   Grizzco weapon and an illegal shirt. Regenerate with
-  `python3 tools/make_s3_loadout_keep.py [main.flat]`.
+  `python3 tools/make_s3_loadout_keep.py [--version 12.0.1] [main.flat]`.
+  It exists for 11.3.0 and 12.0.1, not for 12.0.0.
 - **`bcat_signature_bypass`**, one patch, for the `bcat` sysmodule build
   `6D9772A7…` that firmware **22.5.0** ships. It replaces the boolean BCAT
   stores from its central RSA verification callback, that callback's own

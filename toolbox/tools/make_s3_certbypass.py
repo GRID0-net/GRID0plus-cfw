@@ -1,13 +1,14 @@
 #!/usr/bin/env python3
 """Regenerate Splatoon 3's four TLS patches for one game build.
 
-    make_s3_certbypass.py [--version 11.3.0|12.0.0] [operator-main.flat]
+    make_s3_certbypass.py [--version 11.3.0|12.0.0|12.0.1] [operator-main.flat]
 
 See docs/game-specific-tls-pinning.md for what each site is. In 12.0.0 every
 site keeps its 11.3.0 instruction and the surrounding code: the gRPC sites stay
 at the same RVAs, next to the same error strings, and the curl sites move by
 0x310. Curl_pin_peer_pubkey still references "sha256//", and the csel feeds the
-game's only nnsslConnectionSetVerifyOption call (+0x6e2f68).
+game's only nnsslConnectionSetVerifyOption call (+0x6e2f68). 12.0.1 keeps
+every site at its 12.0.0 address, matched with 24 instructions either side.
 
 Optionally pass the operator's main.flat to verify every original instruction.
 The game dump is never copied into the repository.
@@ -30,6 +31,9 @@ BUILDS = {
         "certpin": 0x6E1F48, "verifyoption": 0x6E2C54, "grpcverify": 0x157A20,
         "grpcpeer_result": 0x14DC80, "grpcpeer_name": 0x14E0B0}),
     "12.0.0": ("6CBB16698653E1AF3C3A7602164819BB3750866B", {
+        "certpin": 0x6E2258, "verifyoption": 0x6E2F64, "grpcverify": 0x157A20,
+        "grpcpeer_result": 0x14DC80, "grpcpeer_name": 0x14E0B0}),
+    "12.0.1": ("90550D9101B015325E1A1C2D4195ADB462422D52", {
         "certpin": 0x6E2258, "verifyoption": 0x6E2F64, "grpcverify": 0x157A20,
         "grpcpeer_result": 0x14DC80, "grpcpeer_name": 0x14E0B0}),
 }

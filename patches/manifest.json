@@ -58,6 +58,34 @@
       "title_id": "0100C2500FC20000"
     },
     {
+      "name": "s3certpin_bypass",
+      "kind": "game",
+      "build_id": "90550D9101B015325E1A1C2D4195ADB462422D52",
+      "dest": "exefs_patches/s3certpin_bypass/90550D9101B015325E1A1C2D4195ADB462422D52.ips",
+      "size": 21,
+      "sha256": "606aa9a3e57c488328f3e608fc485e59587ae7a3474148c76f1ed5f3b9c9a7fe",
+      "asset": "606aa9a3e57c488328f3e608fc485e59587ae7a3474148c76f1ed5f3b9c9a7fe.ips",
+      "targets": [
+        "console",
+        "emulator"
+      ],
+      "title_id": "0100C2500FC20000"
+    },
+    {
+      "name": "s3certpin_bypass",
+      "kind": "game",
+      "build_id": "90550D9101B015325E1A1C2D4195ADB462422D52000000000000000000000000",
+      "dest": "exefs_patches/s3certpin_bypass/90550D9101B015325E1A1C2D4195ADB462422D52000000000000000000000000.ips",
+      "size": 21,
+      "sha256": "606aa9a3e57c488328f3e608fc485e59587ae7a3474148c76f1ed5f3b9c9a7fe",
+      "asset": "606aa9a3e57c488328f3e608fc485e59587ae7a3474148c76f1ed5f3b9c9a7fe.ips",
+      "targets": [
+        "console",
+        "emulator"
+      ],
+      "title_id": "0100C2500FC20000"
+    },
+    {
       "name": "s3gearcheck_bypass",
       "kind": "game",
       "build_id": "28C4287AEE36F7499DA60F3E68B54C70DA382D75",
@@ -114,6 +142,34 @@
       "title_id": "0100C2500FC20000"
     },
     {
+      "name": "s3gearcheck_bypass",
+      "kind": "game",
+      "build_id": "90550D9101B015325E1A1C2D4195ADB462422D52",
+      "dest": "exefs_patches/s3gearcheck_bypass/90550D9101B015325E1A1C2D4195ADB462422D52.ips",
+      "size": 39,
+      "sha256": "b20aa189ab6f20354d3db515392721ddebc828adba7ab9484176d3d5fcbc2834",
+      "asset": "b20aa189ab6f20354d3db515392721ddebc828adba7ab9484176d3d5fcbc2834.ips",
+      "targets": [
+        "console",
+        "emulator"
+      ],
+      "title_id": "0100C2500FC20000"
+    },
+    {
+      "name": "s3gearcheck_bypass",
+      "kind": "game",
+      "build_id": "90550D9101B015325E1A1C2D4195ADB462422D52000000000000000000000000",
+      "dest": "exefs_patches/s3gearcheck_bypass/90550D9101B015325E1A1C2D4195ADB462422D52000000000000000000000000.ips",
+      "size": 39,
+      "sha256": "b20aa189ab6f20354d3db515392721ddebc828adba7ab9484176d3d5fcbc2834",
+      "asset": "b20aa189ab6f20354d3db515392721ddebc828adba7ab9484176d3d5fcbc2834.ips",
+      "targets": [
+        "console",
+        "emulator"
+      ],
+      "title_id": "0100C2500FC20000"
+    },
+    {
       "name": "s3grpcpeer_bypass",
       "kind": "game",
       "build_id": "28C4287AEE36F7499DA60F3E68B54C70DA382D75",
@@ -160,6 +216,34 @@
       "kind": "game",
       "build_id": "6CBB16698653E1AF3C3A7602164819BB3750866B000000000000000000000000",
       "dest": "exefs_patches/s3grpcpeer_bypass/6CBB16698653E1AF3C3A7602164819BB3750866B000000000000000000000000.ips",
+      "size": 26,
+      "sha256": "bbd9c0b8cb3940907a860cd34c12fa65d8e308a5c907cba054316ce47521b3b4",
+      "asset": "bbd9c0b8cb3940907a860cd34c12fa65d8e308a5c907cba054316ce47521b3b4.ips",
+      "targets": [
+        "console",
+        "emulator"
+      ],
+      "title_id": "0100C2500FC20000"
+    },
+    {
+      "name": "s3grpcpeer_bypass",
+      "kind": "game",
+      "build_id": "90550D9101B015325E1A1C2D4195ADB462422D52",
+      "dest": "exefs_patches/s3grpcpeer_bypass/90550D9101B015325E1A1C2D4195ADB462422D52.ips",
+      "size": 26,
+      "sha256": "bbd9c0b8cb3940907a860cd34c12fa65d8e308a5c907cba054316ce47521b3b4",
+      "asset": "bbd9c0b8cb3940907a860cd34c12fa65d8e308a5c907cba054316ce47521b3b4.ips",
+      "targets": [
+        "console",
+        "emulator"
+      ],
+      "title_id": "0100C2500FC20000"
+    },
+    {
+      "name": "s3grpcpeer_bypass",
+      "kind": "game",
+      "build_id": "90550D9101B015325E1A1C2D4195ADB462422D52000000000000000000000000",
+      "dest": "exefs_patches/s3grpcpeer_bypass/90550D9101B015325E1A1C2D4195ADB462422D52000000000000000000000000.ips",
       "size": 26,
       "sha256": "bbd9c0b8cb3940907a860cd34c12fa65d8e308a5c907cba054316ce47521b3b4",
       "asset": "bbd9c0b8cb3940907a860cd34c12fa65d8e308a5c907cba054316ce47521b3b4.ips",
@@ -226,6 +310,34 @@
       "title_id": "0100C2500FC20000"
     },
     {
+      "name": "s3grpcverify_bypass",
+      "kind": "game",
+      "build_id": "90550D9101B015325E1A1C2D4195ADB462422D52",
+      "dest": "exefs_patches/s3grpcverify_bypass/90550D9101B015325E1A1C2D4195ADB462422D52.ips",
+      "size": 17,
+      "sha256": "80d1c8550017695f699aa4fe569b425250b8bf5ee417815ba158fd4ab7d0cfdc",
+      "asset": "80d1c8550017695f699aa4fe569b425250b8bf5ee417815ba158fd4ab7d0cfdc.ips",
+      "targets": [
+        "console",
+        "emulator"
+      ],
+      "title_id": "0100C2500FC20000"
+    },
+    {
+      "name": "s3grpcverify_bypass",
+      "kind": "game",
+      "build_id": "90550D9101B015325E1A1C2D4195ADB462422D52000000000000000000000000",
+      "dest": "exefs_patches/s3grpcverify_bypass/90550D9101B015325E1A1C2D4195ADB462422D52000000000000000000000000.ips",
+      "size": 17,
+      "sha256": "80d1c8550017695f699aa4fe569b425250b8bf5ee417815ba158fd4ab7d0cfdc",
+      "asset": "80d1c8550017695f699aa4fe569b425250b8bf5ee417815ba158fd4ab7d0cfdc.ips",
+      "targets": [
+        "console",
+        "emulator"
+      ],
+      "title_id": "0100C2500FC20000"
+    },
+    {
       "name": "s3loadout_keep",
       "kind": "game",
       "build_id": "28C4287AEE36F7499DA60F3E68B54C70DA382D75",
@@ -247,6 +359,34 @@
       "size": 97,
       "sha256": "dd2bf5cc7f13e28cbb31e55db0e0ac1682b7197faf3eb52638b6bdc0d182ee50",
       "asset": "dd2bf5cc7f13e28cbb31e55db0e0ac1682b7197faf3eb52638b6bdc0d182ee50.ips",
+      "targets": [
+        "console",
+        "emulator"
+      ],
+      "title_id": "0100C2500FC20000"
+    },
+    {
+      "name": "s3loadout_keep",
+      "kind": "game",
+      "build_id": "90550D9101B015325E1A1C2D4195ADB462422D52",
+      "dest": "exefs_patches/s3loadout_keep/90550D9101B015325E1A1C2D4195ADB462422D52.ips",
+      "size": 97,
+      "sha256": "67f8ac7000a8e306d7d65f512ada98476f621048dfd2bda53a3666635e470d58",
+      "asset": "67f8ac7000a8e306d7d65f512ada98476f621048dfd2bda53a3666635e470d58.ips",
+      "targets": [
+        "console",
+        "emulator"
+      ],
+      "title_id": "0100C2500FC20000"
+    },
+    {
+      "name": "s3loadout_keep",
+      "kind": "game",
+      "build_id": "90550D9101B015325E1A1C2D4195ADB462422D52000000000000000000000000",
+      "dest": "exefs_patches/s3loadout_keep/90550D9101B015325E1A1C2D4195ADB462422D52000000000000000000000000.ips",
+      "size": 97,
+      "sha256": "67f8ac7000a8e306d7d65f512ada98476f621048dfd2bda53a3666635e470d58",
+      "asset": "67f8ac7000a8e306d7d65f512ada98476f621048dfd2bda53a3666635e470d58.ips",
       "targets": [
         "console",
         "emulator"
@@ -310,6 +450,34 @@
       "title_id": "0100C2500FC20000"
     },
     {
+      "name": "s3moveless_bypass",
+      "kind": "game",
+      "build_id": "90550D9101B015325E1A1C2D4195ADB462422D52",
+      "dest": "exefs_patches/s3moveless_bypass/90550D9101B015325E1A1C2D4195ADB462422D52.ips",
+      "size": 19,
+      "sha256": "d989279fec37fb2ac29f287ec3445047bd9ed6993497dda65fee10658a9f9aca",
+      "asset": "d989279fec37fb2ac29f287ec3445047bd9ed6993497dda65fee10658a9f9aca.ips",
+      "targets": [
+        "console",
+        "emulator"
+      ],
+      "title_id": "0100C2500FC20000"
+    },
+    {
+      "name": "s3moveless_bypass",
+      "kind": "game",
+      "build_id": "90550D9101B015325E1A1C2D4195ADB462422D52000000000000000000000000",
+      "dest": "exefs_patches/s3moveless_bypass/90550D9101B015325E1A1C2D4195ADB462422D52000000000000000000000000.ips",
+      "size": 19,
+      "sha256": "d989279fec37fb2ac29f287ec3445047bd9ed6993497dda65fee10658a9f9aca",
+      "asset": "d989279fec37fb2ac29f287ec3445047bd9ed6993497dda65fee10658a9f9aca.ips",
+      "targets": [
+        "console",
+        "emulator"
+      ],
+      "title_id": "0100C2500FC20000"
+    },
+    {
       "name": "s3smallmatch_bypass",
       "kind": "game",
       "build_id": "28C4287AEE36F7499DA60F3E68B54C70DA382D75",
@@ -366,6 +534,34 @@
       "title_id": "0100C2500FC20000"
     },
     {
+      "name": "s3smallmatch_bypass",
+      "kind": "game",
+      "build_id": "90550D9101B015325E1A1C2D4195ADB462422D52",
+      "dest": "exefs_patches/s3smallmatch_bypass/90550D9101B015325E1A1C2D4195ADB462422D52.ips",
+      "size": 1035,
+      "sha256": "6e6bc42ef97566d917340335207bc44eae0bafe8e40197522f4aa0f74db46da2",
+      "asset": "6e6bc42ef97566d917340335207bc44eae0bafe8e40197522f4aa0f74db46da2.ips",
+      "targets": [
+        "console",
+        "emulator"
+      ],
+      "title_id": "0100C2500FC20000"
+    },
+    {
+      "name": "s3smallmatch_bypass",
+      "kind": "game",
+      "build_id": "90550D9101B015325E1A1C2D4195ADB462422D52000000000000000000000000",
+      "dest": "exefs_patches/s3smallmatch_bypass/90550D9101B015325E1A1C2D4195ADB462422D52000000000000000000000000.ips",
+      "size": 1035,
+      "sha256": "6e6bc42ef97566d917340335207bc44eae0bafe8e40197522f4aa0f74db46da2",
+      "asset": "6e6bc42ef97566d917340335207bc44eae0bafe8e40197522f4aa0f74db46da2.ips",
+      "targets": [
+        "console",
+        "emulator"
+      ],
+      "title_id": "0100C2500FC20000"
+    },
+    {
       "name": "s3verifyoption_bypass",
       "kind": "game",
       "build_id": "28C4287AEE36F7499DA60F3E68B54C70DA382D75",
@@ -412,6 +608,34 @@
       "kind": "game",
       "build_id": "6CBB16698653E1AF3C3A7602164819BB3750866B000000000000000000000000",
       "dest": "exefs_patches/s3verifyoption_bypass/6CBB16698653E1AF3C3A7602164819BB3750866B000000000000000000000000.ips",
+      "size": 17,
+      "sha256": "5a96b1a22a3c567f528f88c1b8d784934f8b9dab0c6ab046487380551657b70b",
+      "asset": "5a96b1a22a3c567f528f88c1b8d784934f8b9dab0c6ab046487380551657b70b.ips",
+      "targets": [
+        "console",
+        "emulator"
+      ],
+      "title_id": "0100C2500FC20000"
+    },
+    {
+      "name": "s3verifyoption_bypass",
+      "kind": "game",
+      "build_id": "90550D9101B015325E1A1C2D4195ADB462422D52",
+      "dest": "exefs_patches/s3verifyoption_bypass/90550D9101B015325E1A1C2D4195ADB462422D52.ips",
+      "size": 17,
+      "sha256": "5a96b1a22a3c567f528f88c1b8d784934f8b9dab0c6ab046487380551657b70b",
+      "asset": "5a96b1a22a3c567f528f88c1b8d784934f8b9dab0c6ab046487380551657b70b.ips",
+      "targets": [
+        "console",
+        "emulator"
+      ],
+      "title_id": "0100C2500FC20000"
+    },
+    {
+      "name": "s3verifyoption_bypass",
+      "kind": "game",
+      "build_id": "90550D9101B015325E1A1C2D4195ADB462422D52000000000000000000000000",
+      "dest": "exefs_patches/s3verifyoption_bypass/90550D9101B015325E1A1C2D4195ADB462422D52000000000000000000000000.ips",
       "size": 17,
       "sha256": "5a96b1a22a3c567f528f88c1b8d784934f8b9dab0c6ab046487380551657b70b",
       "asset": "5a96b1a22a3c567f528f88c1b8d784934f8b9dab0c6ab046487380551657b70b.ips",
