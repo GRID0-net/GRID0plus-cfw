@@ -41,7 +41,7 @@ StatusFetchResult status_fetch(StatusRow *rows, int *outCount) {
 
     size_t len = 0;
     int status = 0;
-    unsigned char *body = net_https_get(g_server_ip, GRID0PLUS_TOOLBOX_PORT,
+    unsigned char *body = net_https_get(config_api_host(), GRID0PLUS_TOOLBOX_PORT,
                                          TOOLBOX_STATUS_PATH, &len, &status);
 
     if (!body || status != 200) {

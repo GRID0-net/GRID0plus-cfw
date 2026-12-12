@@ -36,11 +36,14 @@
 #define GRID0PLUS_EXOSPHERE_INI "sdmc:/exosphere.ini"
 
 // Builds the hosts file content redirecting to `ip`. Caller must free() the
-// returned buffer.
-char *hosts_build(const char *ip);
+// returned buffer. With `relay_ip` (NULL or "" for none) every TCP service name
+// goes to the relay instead, while the Pia NAT check hosts nncs1 and nncs2 stay
+// on `ip` and its second address: they are UDP, a relay does not carry them, and
+// they must be two different addresses.
+char *hosts_build(const char *ip, const char *relay_ip);
 
-// Writes GRID0PLUS_HOSTS_SYSMMC and GRID0PLUS_HOSTS_EMUMMC with hosts_build(ip).
-bool hosts_write_all(const char *ip);
+// Writes GRID0PLUS_HOSTS_SYSMMC and GRID0PLUS_HOSTS_EMUMMC with hosts_build(ip, relay_ip).
+bool hosts_write_all(const char *ip, const char *relay_ip);
 
 // Removes GRID0PLUS_HOSTS_SYSMMC / GRID0PLUS_HOSTS_EMUMMC, but only if they
 // carry GRID0PLUS_HOSTS_HEADER_MARK, never a same-named file GRID0+ did

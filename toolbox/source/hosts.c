@@ -62,7 +62,11 @@ static void sb_appendf(strbuf *sb, const char *fmt, ...) {
     sb_append(sb, line);
 }
 
-char *hosts_build(const char *ip) {
+char *hosts_build(const char *server_ip, const char *relay_ip) {
+    // ip: where the TCP services go (the relay when there is one); natIp: where the NAT check goes.
+    const bool relay = relay_ip && relay_ip[0];
+    const char *ip = relay ? relay_ip : server_ip;
+    const char *natIp = server_ip;
     strbuf sb;
     sb_init(&sb);
     if (!sb.buf) return NULL;
@@ -73,6 +77,7 @@ char *hosts_build(const char *ip) {
                GRID0PLUS_VERSION_MAJOR, GRID0PLUS_VERSION_MINOR, GRID0PLUS_VERSION_PATCH);
     sb_append(&sb, "# it will be overwritten the next time GRID0+ mode is applied.\n");
     sb_append(&sb, "# Rule: the LAST matching line wins. '*' = 0+ chars, '%' = lp1.\n");
+    if (relay) sb_appendf(&sb, "# Through the GRID0+ LAN relay at %s (server %s).\n", relay_ip, server_ip);
     sb_append(&sb, "# ============================================================\n\n");
 
     sb_append(&sb, "# --- Nintendo online endpoints -> GRID0+ ---\n");
@@ -88,7 +93,7 @@ char *hosts_build(const char *ip) {
     sb_appendf(&sb, "%s g2df33d01-lp1.s.n.srv.nintendo.net\n", ip);
     // Pia probes these as distinct servers; an exact nncs1 rule avoids a
     // broad wildcard failing to resolve the primary endpoint.
-    sb_appendf(&sb, "%s nncs1-lp1.n.n.srv.nintendo.net\n", ip);
+    sb_appendf(&sb, "%s nncs1-lp1.n.n.srv.nintendo.net\n", natIp);
 
     // These seven are all real, active GRID0+ endpoints (friend
     // recommendations, invitations, NSO membership, eLicense, eShop's
@@ -192,7 +197,7 @@ char *hosts_build(const char *ip) {
 
     // Only the default server is known to have a second address; a custom
     // IP keeps nncs2 on the wildcard (NAT check degraded, rest unaffected).
-    if (strcmp(ip, GRID0PLUS_SERVER_IP_DEFAULT) == 0) {
+    if (strcmp(natIp, GRID0PLUS_SERVER_IP_DEFAULT) == 0) {
         sb_append(&sb, "\n# --- Pia NAT check: nncs2 needs its own IP ---\n");
         sb_append(&sb, GRID0PLUS_NATCHECK_SECONDARY_IP_DEFAULT " nncs2-%.n.n.srv.nintendo.net\n");
         sb_append(&sb, GRID0PLUS_NATCHECK_SECONDARY_IP_DEFAULT " nncs2-lp1.n.n.srv.nintendo.net\n");
@@ -207,9 +212,9 @@ char *hosts_build(const char *ip) {
     return sb.buf;
 }
 
-bool hosts_write_all(const char *ip) {
+bool hosts_write_all(const char *ip, const char *relay_ip) {
     if (!grid0plus_ensure_dir(GRID0PLUS_HOSTS_DIR)) return false;
-    char *content = hosts_build(ip);
+    char *content = hosts_build(ip, relay_ip);
     if (!content) return false;
     bool a = writeTextFile(GRID0PLUS_HOSTS_SYSMMC, content);
     bool b = writeTextFile(GRID0PLUS_HOSTS_EMUMMC, content);

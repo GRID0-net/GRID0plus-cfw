@@ -292,7 +292,7 @@ static unsigned char *fetchFile(PatchSource source, const char *name, const char
     char path[256];
     if (source == SOURCE_MIRROR) {
         snprintf(path, sizeof(path), MIRROR_PATH "%s", name);
-        return download(g_server_ip, GRID0PLUS_TOOLBOX_PORT, path, tmp, max, len, status, onProgress);
+        return download(config_api_host(), GRID0PLUS_TOOLBOX_PORT, path, tmp, max, len, status, onProgress);
     }
     snprintf(path, sizeof(path), GRID0_RELEASE_DOWNLOAD "%s/%s", s_tag, name);
     return download(source == SOURCE_FORGE ? GRID0_FORGE_HOST : GRID0_GITHUB_HOST, 443, path, tmp, max, len, status, onProgress);
@@ -377,7 +377,7 @@ bool patches_apply(Grid0plusPatchProgressFn onProgress) {
             int port = 443;
             if (source == SOURCE_MIRROR) {
                 snprintf(path, sizeof(path), MIRROR_PATH "patches.zip");
-                host = g_server_ip;
+                host = config_api_host();
                 port = GRID0PLUS_TOOLBOX_PORT;
             } else {
                 snprintf(path, sizeof(path), GRID0_RELEASE_DOWNLOAD "%s/patches.zip", s_tag);

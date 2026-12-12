@@ -8,6 +8,7 @@
 #include <switch.h>
 
 char g_server_ip[GRID0PLUS_SERVER_IP_MAX] = GRID0PLUS_SERVER_IP_DEFAULT;
+char g_relay_ip[GRID0PLUS_SERVER_IP_MAX] = "";
 
 static bool s_backupDone = false;
 static bool s_restoreOnDefault = true;
@@ -69,6 +70,7 @@ void config_load(void) {
     migrateLegacyDir();
     strncpy(g_server_ip, GRID0PLUS_SERVER_IP_DEFAULT, sizeof(g_server_ip) - 1);
     g_server_ip[sizeof(g_server_ip) - 1] = '\0';
+    g_relay_ip[0] = '\0';
     s_backupDone = false;
     s_restoreOnDefault = true;
 
@@ -89,6 +91,9 @@ void config_load(void) {
             if (strcmp(val, GRID0PLUS_SERVER_IP_PREVIOUS) == 0) val = GRID0PLUS_SERVER_IP_DEFAULT;
             strncpy(g_server_ip, val, sizeof(g_server_ip) - 1);
             g_server_ip[sizeof(g_server_ip) - 1] = '\0';
+        } else if (strcmp(key, "relay_ip") == 0) {
+            strncpy(g_relay_ip, val, sizeof(g_relay_ip) - 1);
+            g_relay_ip[sizeof(g_relay_ip) - 1] = '\0';
         } else if (strcmp(key, "backup_done") == 0) {
             s_backupDone = atoi(val) != 0;
         } else if (strcmp(key, "restore_on_default") == 0) {
@@ -103,6 +108,7 @@ bool config_save(void) {
     FILE *f = fopen(GRID0PLUS_CONFIG_FILE, "wb");
     if (!f) return false;
     fprintf(f, "server_ip=%s\n", g_server_ip);
+    if (g_relay_ip[0]) fprintf(f, "relay_ip=%s\n", g_relay_ip);
     fprintf(f, "backup_done=%d\n", s_backupDone ? 1 : 0);
     fprintf(f, "restore_on_default=%d\n", s_restoreOnDefault ? 1 : 0);
     fclose(f);
@@ -115,6 +121,14 @@ bool config_set_server_ip(const char *ip) {
     g_server_ip[sizeof(g_server_ip) - 1] = '\0';
     return config_save();
 }
+
+bool config_set_relay_ip(const char *ip) {
+    strncpy(g_relay_ip, ip, sizeof(g_relay_ip) - 1);
+    g_relay_ip[sizeof(g_relay_ip) - 1] = '\0';
+    return config_save();
+}
+
+const char *config_api_host(void) { return g_relay_ip[0] ? g_relay_ip : g_server_ip; }
 
 bool config_get_backup_done(void) { return s_backupDone; }
 

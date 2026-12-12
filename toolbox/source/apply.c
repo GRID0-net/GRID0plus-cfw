@@ -29,7 +29,7 @@ bool apply_grid0plus(const char *ip) {
     }
 
     bool certsOk = certs_provision();
-    bool hostsOk = hosts_write_all(ip);
+    bool hostsOk = hosts_write_all(ip, g_relay_ip);
     // add_defaults_to_dns_hosts=true merges Atmosphère's own default entries
     // (telemetry null-routing) with ours, so nothing about stock privacy
     // protection regresses just because GRID0+ mode is active.

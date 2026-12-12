@@ -51,6 +51,15 @@ bool config_set_server_ip(const char *ip);
 bool config_get_backup_done(void);
 void config_set_backup_done(bool done);
 
+// The GRID0+ LAN relay's address, found with relay_discover, or "" for none. When set, the TCP hosts point at the
+// relay (a program on a PC in the same home network, see tools/lan-relay in the grid0plus repo) instead of the
+// server, and the Toolbox's own API calls go through it too. nncs1/nncs2 (UDP) always stay on the real server.
+extern char g_relay_ip[GRID0PLUS_SERVER_IP_MAX];
+bool config_set_relay_ip(const char *ip);   // "" clears it; saves
+
+// The address of GRID0+'s own toolbox API (port GRID0PLUS_TOOLBOX_PORT): the relay when one is set, else the server.
+const char *config_api_host(void);
+
 // True if "Switch to Default" should restore the backed-up hosts files
 // (when one exists). Defaults to true; exposed as a menu toggle.
 bool config_get_restore_on_default(void);

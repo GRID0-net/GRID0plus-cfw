@@ -28,6 +28,7 @@
 #include "hosts.h"
 #include "net.h"
 #include "patches.h"
+#include "relay.h"
 #include "status.h"
 #include "update.h"
 #include "version.h"
@@ -37,6 +38,7 @@ enum {
     MENU_APPLY_DEFAULT,
     MENU_SET_IP,
     MENU_RESET_IP,
+    MENU_RELAY,
     MENU_BACKUP_NOW,
     MENU_TOGGLE_RESTORE,
     MENU_CHECK_UPDATE,
@@ -51,6 +53,10 @@ static const char *menuLabel(int i, char *buf, size_t cap) {
         case MENU_APPLY_DEFAULT:   return "Switch to Default (restore original hosts)";
         case MENU_SET_IP:          return "Set custom GRID0+ IP";
         case MENU_RESET_IP:        return "Reset IP to default (" GRID0PLUS_SERVER_IP_DEFAULT ")";
+        case MENU_RELAY:
+            if (g_relay_ip[0]) snprintf(buf, cap, "LAN relay: %.15s (A: change)", g_relay_ip);
+            else snprintf(buf, cap, "LAN relay: off (A: search)");
+            return buf;
         case MENU_BACKUP_NOW:      return "Back up hosts folder now";
         case MENU_TOGGLE_RESTORE:
             snprintf(buf, cap, "Restore backup on Default mode: %s",
@@ -75,7 +81,9 @@ static void drawHeader(void) {
     printf("========================================\n\n");
     printf("Current mode : %s\n",
            apply_current_mode() == GRID0PLUS_MODE_GRID0PLUS ? "GRID0+" : "DEFAULT");
-    printf("GRID0+ IP : %s\n\n", g_server_ip);
+    printf("GRID0+ IP : %s\n", g_server_ip);
+    if (g_relay_ip[0]) printf("LAN relay : %s\n", g_relay_ip);
+    printf("\n");
 }
 
 static bool isValidIPv4(const char *s) {
@@ -193,6 +201,98 @@ static bool installPatches(PadState *pad, const Grid0plusPatchStatus *ps) {
                   "The patches could not be downloaded or written. Nothing was half-installed; "
                   "the Toolbox will try again next time it starts.");
     return false;
+}
+
+// "Switch to GRID0+": confirm, download and install the patches, write the hosts files and reboot.
+// With a LAN relay chosen the hosts point at it. On any failure `status` says why and nothing is rebooted.
+static void applyGrid0plusFlow(PadState *pad, char *status, size_t cap, bool ask) {
+    char body[200];
+    snprintf(body, sizeof(body),
+             "This will redirect Nintendo online traffic to %s%s and reboot the console. Continue?",
+             g_relay_ip[0] ? g_relay_ip : g_server_ip, g_relay_ip[0] ? " (the LAN relay)" : "");
+    if (ask && !confirmScreen(pad, "Switch to GRID0+", body)) return;
+    // GRID0+ does not work without its patches, and none ship in the Toolbox: download them before anything
+    // on the card changes.
+    consoleClear(); drawHeader();
+    printf("Downloading patches...\n");
+    consoleUpdate(NULL);
+    (void)update_check();   // patches_check reads its release list
+    Grid0plusPatchStatus ps = patches_check();
+    if (ps.error) {
+        char why[160];
+        describeNetError(ps.error, "Patch download", why, sizeof(why));
+        snprintf(status, cap, "Not switched. %s", why);
+        return;
+    }
+    if (!installPatches(pad, &ps)) {
+        snprintf(status, cap, "Not switched: the patches could not be installed.");
+        return;
+    }
+    if (apply_grid0plus(g_server_ip)) {   // apply.c adds g_relay_ip
+        consoleClear(); drawHeader();
+        printf("Applied. Rebooting...\n");
+        consoleUpdate(NULL);
+        svcSleepThread(1200000000ULL);
+        grid0plus_reboot();
+        snprintf(status, cap, "Reboot failed, please restart manually.");
+    } else {
+        snprintf(status, cap, "Failed to write to the SD card.");
+    }
+}
+
+// Searches the home network for a GRID0+ LAN relay and lets the player pick it, or turns the relay off.
+static void runRelayFlow(PadState *pad, char *status, size_t cap) {
+    if (g_relay_ip[0]) {
+        if (confirmScreen(pad, "LAN relay", "Turn the LAN relay off? The console will connect to GRID0+ directly "
+                                            "after the next Switch to GRID0+.")) {
+            config_set_relay_ip("");
+            if (confirmScreen(pad, "LAN relay off", "Restart now to apply? The console will connect to GRID0+ directly "
+                                                    "after the restart.")) {
+                applyGrid0plusFlow(pad, status, cap, false);
+            } else {
+                snprintf(status, cap, "LAN relay off. Choose Switch to GRID0+ to apply it.");
+            }
+            return;
+        }
+    }
+    consoleClear(); drawHeader();
+    printf("Looking for a GRID0+ relay on this network...\n\n"
+           "Start grid0_relay.py (or grid0-relay.exe) on a PC that is\n"
+           "connected to this same network first.\n");
+    consoleUpdate(NULL);
+    Grid0plusRelay found[GRID0PLUS_RELAY_MAX];
+    int n = relay_discover(found, GRID0PLUS_RELAY_MAX, 4000);
+    if (n == 0) {
+        snprintf(status, cap, "No relay answered. Is it running, on this same network, and allowed through the PC's firewall (Private network)?");
+        return;
+    }
+    int sel = 0;
+    while (appletMainLoop()) {
+        padUpdate(pad);
+        u64 k = padGetButtonsDown(pad);
+        consoleClear(); drawHeader();
+        printf("GRID0+ relays found:\n\n");
+        for (int i = 0; i < n; i++)
+            printf("%s %s  (%s, via %s)\n", i == sel ? ">" : " ", found[i].ip, found[i].name, found[i].via);
+        printf("\n(Up/Down) Move   (A) Use this one   (B) Cancel\n");
+        consoleUpdate(NULL);
+        if (k & HidNpadButton_AnyUp)   sel = (sel + n - 1) % n;
+        if (k & HidNpadButton_AnyDown) sel = (sel + 1) % n;
+        if (k & HidNpadButton_B) { status[0] = '\0'; return; }
+        if (k & HidNpadButton_A) {
+            config_set_relay_ip(found[sel].ip);
+            char ask[160];
+            snprintf(ask, sizeof(ask), "Restart now to apply? The console will use the relay at %s from the next boot.",
+                     found[sel].ip);
+            if (confirmScreen(pad, "LAN relay", ask)) {
+                applyGrid0plusFlow(pad, status, cap, false);
+            } else {
+                snprintf(status, cap, "Relay %s saved. Choose Switch to GRID0+ to apply it.", found[sel].ip);
+            }
+            return;
+        }
+        svcSleepThread(16000000ULL);
+    }
 }
 
 // One pass over everything that can be out of date: the Toolbox, the
@@ -421,6 +521,20 @@ int main(int argc, char **argv) {
 
     int sel = 0;
     char status[192] = {0};
+    // A relay keeps its address only as long as its PC does. If the saved one no longer answers but one relay
+    // does, follow it and say that the hosts files need writing again (they are read at boot).
+    if (g_relay_ip[0]) {
+        Grid0plusRelay seen[GRID0PLUS_RELAY_MAX];
+        int n = relay_discover(seen, GRID0PLUS_RELAY_MAX, 1500);
+        bool same = false;
+        for (int i = 0; i < n; i++) if (strcmp(seen[i].ip, g_relay_ip) == 0) same = true;
+        if (!same && n == 1) {
+            config_set_relay_ip(seen[0].ip);
+            snprintf(status, sizeof(status), "The relay moved to %s. Choose Switch to GRID0+ again to update the hosts.", seen[0].ip);
+        } else if (!same && n == 0) {
+            snprintf(status, sizeof(status), "The LAN relay at %s did not answer. Is it running on the PC?", g_relay_ip);
+        }
+    }
 
     while (appletMainLoop()) {
         padUpdate(&pad);
@@ -443,44 +557,9 @@ int main(int argc, char **argv) {
         if (k & HidNpadButton_A) {
             status[0] = '\0';
             switch (sel) {
-                case MENU_APPLY_GRID0PLUS: {
-                    char body[160];
-                    snprintf(body, sizeof(body),
-                             "This will redirect Nintendo online traffic to %s and reboot the console. Continue?",
-                             g_server_ip);
-                    if (confirmScreen(&pad, "Switch to GRID0+", body)) {
-                        // GRID0+ does not work without its patches, and none
-                        // ship in the Toolbox: download them before anything
-                        // on the card changes.
-                        consoleClear(); drawHeader();
-                        printf("Downloading patches...\n");
-                        consoleUpdate(NULL);
-                        (void)update_check();   // patches_check reads its release list
-                        Grid0plusPatchStatus ps = patches_check();
-                        if (ps.error) {
-                            char why[160];
-                            describeNetError(ps.error, "Patch download", why, sizeof(why));
-                            snprintf(status, sizeof(status), "Not switched. %s", why);
-                            break;
-                        }
-                        if (!installPatches(&pad, &ps)) {
-                            snprintf(status, sizeof(status), "Not switched: the patches could not be installed.");
-                            break;
-                        }
-                        bool ok = apply_grid0plus(g_server_ip);
-                        if (ok) {
-                            consoleClear(); drawHeader();
-                            printf("Applied. Rebooting...\n");
-                            consoleUpdate(NULL);
-                            svcSleepThread(1200000000ULL);
-                            grid0plus_reboot();
-                            snprintf(status, sizeof(status), "Reboot failed, please restart manually.");
-                        } else {
-                            snprintf(status, sizeof(status), "Failed to write to the SD card.");
-                        }
-                    }
+                case MENU_APPLY_GRID0PLUS:
+                    applyGrid0plusFlow(&pad, status, sizeof(status), true);
                     break;
-                }
                 case MENU_APPLY_DEFAULT: {
                     if (confirmScreen(&pad, "Switch to Default",
                                        "This will remove GRID0+'s redirections (restoring your backup, "
@@ -514,6 +593,9 @@ int main(int argc, char **argv) {
                 case MENU_RESET_IP:
                     config_set_server_ip(GRID0PLUS_SERVER_IP_DEFAULT);
                     snprintf(status, sizeof(status), "GRID0+ IP reset to default.");
+                    break;
+                case MENU_RELAY:
+                    runRelayFlow(&pad, status, sizeof(status));
                     break;
                 case MENU_BACKUP_NOW: {
                     int n = backup_create();
